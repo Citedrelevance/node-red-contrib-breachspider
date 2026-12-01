@@ -1,0 +1,161 @@
+<script type="text/javascript">
+	RED.nodes.registerType('breachspider-config', {
+		category: 'config',
+		defaults: {
+			name: { value: '' },
+			baseUrl: { value: 'https://breachspider.com', required: true },
+		},
+		credentials: { apiKey: { type: 'password' } },
+		label: function () {
+			return this.name || 'BreachSpider';
+		},
+	});
+</script>
+
+<script type="text/html" data-template-name="breachspider-config">
+	<div class="form-row">
+		<label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+		<input type="text" id="node-config-input-name" placeholder="BreachSpider" />
+	</div>
+	<div class="form-row">
+		<label for="node-config-input-apiKey"><i class="fa fa-key"></i> API key</label>
+		<input type="password" id="node-config-input-apiKey" placeholder="bs_live_… (empty = demo mode)" />
+	</div>
+	<div class="form-row">
+		<label for="node-config-input-baseUrl"><i class="fa fa-globe"></i> Base URL</label>
+		<input type="text" id="node-config-input-baseUrl" />
+	</div>
+	<div class="form-tips">
+		Get a key, including a free 14-day trial key, at
+		<a href="https://breachspider.com/developers" target="_blank">breachspider.com/developers</a>. Without a key
+		the nodes run in demo mode and can check the published example devices only.
+	</div>
+</script>
+
+<script type="text/html" data-help-name="breachspider-config">
+	<p>Your BreachSpider API key. It is stored as a Node-RED credential and sent only to the base URL.</p>
+</script>
+
+<script type="text/javascript">
+	RED.nodes.registerType('breachspider-check', {
+		category: 'network',
+		color: '#3FB07A',
+		defaults: {
+			name: { value: '' },
+			server: { value: '', type: 'breachspider-config' },
+			mode: { value: 'check' },
+			simplify: { value: true },
+			confirmedOnly: { value: false },
+			knownExploitedOnly: { value: false },
+		},
+		inputs: 1,
+		outputs: 1,
+		icon: 'font-awesome/fa-shield',
+		label: function () {
+			return this.name || (this.mode === 'changes' ? 'BreachSpider changes' : 'BreachSpider check');
+		},
+		paletteLabel: 'breachspider check',
+		oneditprepare: function () {
+			const toggle = function () {
+				$('.bs-check-only').toggle($('#node-input-mode').val() === 'check');
+			};
+			$('#node-input-mode').on('change', toggle);
+			toggle();
+		},
+	});
+</script>
+
+<script type="text/html" data-template-name="breachspider-check">
+	<div class="form-row">
+		<label for="node-input-server"><i class="fa fa-key"></i> Account</label>
+		<input type="text" id="node-input-server" />
+	</div>
+	<div class="form-row">
+		<label for="node-input-mode"><i class="fa fa-cog"></i> Mode</label>
+		<select id="node-input-mode">
+			<option value="check">Check devices</option>
+			<option value="changes">Check for changes</option>
+		</select>
+	</div>
+	<div class="form-row bs-check-only">
+		<label for="node-input-simplify">&nbsp;</label>
+		<input type="checkbox" id="node-input-simplify" style="width:auto" />
+		<span>Simplify (assessment, counts and one line per CVE)</span>
+	</div>
+	<div class="form-row bs-check-only">
+		<label for="node-input-confirmedOnly">&nbsp;</label>
+		<input type="checkbox" id="node-input-confirmedOnly" style="width:auto" />
+		<span>Confirmed CVEs only</span>
+	</div>
+	<div class="form-row bs-check-only">
+		<label for="node-input-knownExploitedOnly">&nbsp;</label>
+		<input type="checkbox" id="node-input-knownExploitedOnly" style="width:auto" />
+		<span>Known exploited (CISA KEV) only</span>
+	</div>
+	<div class="form-row">
+		<label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+		<input type="text" id="node-input-name" />
+	</div>
+</script>
+
+<script type="text/html" data-help-name="breachspider-check">
+	<p>Finds the CVEs that affect industrial (ICS/OT) and IT devices at their exact firmware version.</p>
+	<h3>Inputs</h3>
+	<dl class="message-properties">
+		<dt>payload <span class="property-type">object | array</span></dt>
+		<dd>
+			One device or an array of up to 25: <code>{ vendor, product, version, asset_id }</code>, written as your
+			inventory writes them (no CPE needed). In <i>Check for changes</i> mode each device also needs the
+			<code>result_hash</code> (and optionally <code>status_hash</code>) of an earlier check. Use a neutral
+			<code>asset_id</code> such as <code>PLC-01</code>; never host names, IP or MAC addresses or serial numbers.
+		</dd>
+	</dl>
+	<h3>Outputs</h3>
+	<dl class="message-properties">
+		<dt>payload <span class="property-type">array | object</span></dt>
+		<dd>
+			One result per device. Simplified results carry <code>assessment</code>: <code>affected</code>,
+			<code>needs_review</code> (not a clean result) or <code>no_confirmed_cves</code> (not a statement that the
+			device is secure), and each CVE with its reason, scores, known-exploited flag, fix and vendor advisories.
+		</dd>
+	</dl>
+	<p>Docs: <a href="https://breachspider.com/docs/api/correlate/" target="_blank">device check API</a>.</p>
+</script>
+
+<script type="text/javascript">
+	RED.nodes.registerType('breachspider-cve', {
+		category: 'network',
+		color: '#3FB07A',
+		defaults: {
+			name: { value: '' },
+			server: { value: '', type: 'breachspider-config' },
+		},
+		inputs: 1,
+		outputs: 1,
+		icon: 'font-awesome/fa-bug',
+		label: function () {
+			return this.name || 'BreachSpider CVE';
+		},
+		paletteLabel: 'breachspider cve',
+	});
+</script>
+
+<script type="text/html" data-template-name="breachspider-cve">
+	<div class="form-row">
+		<label for="node-input-server"><i class="fa fa-key"></i> Account</label>
+		<input type="text" id="node-input-server" />
+	</div>
+	<div class="form-row">
+		<label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+		<input type="text" id="node-input-name" />
+	</div>
+</script>
+
+<script type="text/html" data-help-name="breachspider-cve">
+	<p>Looks up one CVE: CVSS, EPSS, CISA known-exploited status, affected vendors and products, and references.</p>
+	<h3>Inputs</h3>
+	<dl class="message-properties">
+		<dt>payload <span class="property-type">string</span></dt>
+		<dd>A CVE id such as <code>CVE-2024-9137</code> (or set <code>msg.cve_id</code>).</dd>
+	</dl>
+</script>

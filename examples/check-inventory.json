@@ -1,0 +1,149 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "BreachSpider inventory check",
+    "info": "Checks example devices (demo mode works without a key) and routes affected devices."
+  },
+  {
+    "id": "inj",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Example devices",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "[{\"asset_id\": \"SWITCH-01\", \"vendor\": \"Moxa\", \"product\": \"EDS-518A\", \"version\": \"V3.5\"}, {\"asset_id\": \"SWITCH-02\", \"vendor\": \"Siemens\", \"product\": \"SCALANCE XC208\", \"version\": \"V4.2.0\"}, {\"asset_id\": \"PLC-COMMS-01\", \"vendor\": \"Rockwell Automation\", \"product\": \"1756-EN2TR Series C\", \"version\": \"11.002\"}]",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "chk"
+      ]
+    ]
+  },
+  {
+    "id": "chk",
+    "type": "breachspider-check",
+    "z": "tab1",
+    "name": "",
+    "server": "cfg",
+    "mode": "check",
+    "simplify": true,
+    "confirmedOnly": false,
+    "knownExploitedOnly": false,
+    "x": 360,
+    "y": 100,
+    "wires": [
+      [
+        "split"
+      ]
+    ]
+  },
+  {
+    "id": "split",
+    "type": "split",
+    "z": "tab1",
+    "name": "one message per device",
+    "splt": "\\n",
+    "spltType": "str",
+    "arraySplt": 1,
+    "arraySpltType": "len",
+    "stream": false,
+    "addname": "",
+    "x": 590,
+    "y": 100,
+    "wires": [
+      [
+        "sw"
+      ]
+    ]
+  },
+  {
+    "id": "sw",
+    "type": "switch",
+    "z": "tab1",
+    "name": "assessment",
+    "property": "payload.assessment",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "affected",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "needs_review",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 3,
+    "x": 800,
+    "y": 100,
+    "wires": [
+      [
+        "dbgA"
+      ],
+      [
+        "dbgR"
+      ],
+      [
+        "dbgN"
+      ]
+    ]
+  },
+  {
+    "id": "dbgA",
+    "type": "debug",
+    "z": "tab1",
+    "name": "affected: open a ticket",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1040,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "dbgR",
+    "type": "debug",
+    "z": "tab1",
+    "name": "needs review (not clean)",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1040,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "dbgN",
+    "type": "debug",
+    "z": "tab1",
+    "name": "no confirmed CVEs",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1030,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "cfg",
+    "type": "breachspider-config",
+    "name": "BreachSpider (demo until a key is set)",
+    "baseUrl": "https://breachspider.com"
+  }
+]

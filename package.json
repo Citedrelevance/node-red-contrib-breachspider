@@ -1,0 +1,26 @@
+{
+  "name": "node-red-contrib-breachspider",
+  "version": "0.1.0",
+  "description": "Node-RED nodes for BreachSpider: find the CVEs that affect ICS/OT and IT devices at their exact firmware version, with the vendor fix for each.",
+  "main": "breachspider.js",
+  "scripts": {
+    "test": "mocha \"test/**/*_spec.js\" --timeout 30000"
+  },
+  "keywords": ["node-red", "breachspider", "cve", "vulnerability", "ics", "ot", "scada", "plc", "firmware", "security"],
+  "author": "CITED Relevance LLC <joshua@citedrelevance.com>",
+  "license": "MIT",
+  "homepage": "https://breachspider.com/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/Citedrelevance/node-red-contrib-breachspider.git" },
+  "bugs": { "url": "https://github.com/Citedrelevance/node-red-contrib-breachspider/issues" },
+  "engines": { "node": ">=18" },
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": { "breachspider": "breachspider.js" }
+  },
+  "files": ["breachspider.js", "breachspider.html", "lib", "examples", "README.md", "LICENSE"],
+  "devDependencies": {
+    "mocha": "12.0.3",
+    "node-red": "5.0.10",
+    "node-red-node-test-helper": "0.3.6"
+  }
+}
