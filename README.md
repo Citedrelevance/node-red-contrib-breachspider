@@ -38,6 +38,11 @@ Schneider EGX150/Link150 5.0.24, ABB AC500 CPU Firmware 3.8.0). Import **Menu > 
 node-red-contrib-breachspider > check-inventory**. For your own devices, get a key (free 14-day trial) at
 https://breachspider.com/developers.
 
+## Free trial and plans
+
+[Start a free 14-day trial](https://breachspider.com/developers/start?from=github-node-red): 750 device checks, no card needed.
+Monthly plans cover every integration: [see plans and pricing](https://breachspider.com/developers/pricing).
+
 ## Links
 
 - API docs: https://breachspider.com/docs/api/overview/ · OpenAPI: https://breachspider.com/openapi.json
