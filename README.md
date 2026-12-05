@@ -1,5 +1,7 @@
 # node-red-contrib-breachspider
 
+<p align="center"><img src="https://raw.githubusercontent.com/Citedrelevance/node-red-contrib-breachspider/main/assets/breachspider-logo-800w.jpg" alt="BreachSpider logo" width="400" height="225"></p>
+
 Node-RED nodes for [BreachSpider](https://breachspider.com): find the CVEs that affect industrial (ICS/OT) and IT
 devices at their **exact firmware version**, with the source and the vendor's fix for each finding.
 
