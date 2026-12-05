@@ -7,7 +7,7 @@
     "test": "mocha \"test/**/*_spec.js\" --timeout 30000"
   },
   "keywords": ["node-red", "breachspider", "cve", "vulnerability", "ics", "ot", "scada", "plc", "firmware", "security"],
-  "author": "CITED Relevance LLC <joshua@citedrelevance.com>",
+  "author": "CITED Relevance LLC <support@breachspider.com>",
   "license": "MIT",
   "homepage": "https://breachspider.com/developers",
   "repository": { "type": "git", "url": "git+https://github.com/Citedrelevance/node-red-contrib-breachspider.git" },
